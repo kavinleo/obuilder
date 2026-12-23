@@ -6,7 +6,7 @@ on:
 env:
   REPO_URL: https://github.com/kavinleo/openwrt
   REPO_BRANCH: op26
-  CONFIG_FILE: configs/ipq60xx-6.18-wifi.config
+  CONFIG_FILE: iconfigs/ipq60xx-6.18-wifi.config
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
   FIRMWARE_TAG: openwrt
@@ -46,7 +46,10 @@ jobs:
         sudo -E apt -yqq clean
         sudo -E systemctl daemon-reload
         sudo timedatectl set-timezone "$TZ"
-
+        
+    - name: Checkout
+      uses: actions/checkout@main
+      
     - name: Clone Source Code(克隆源代码)
       run: |
         df -hT $GITHUB_WORKSPACE
