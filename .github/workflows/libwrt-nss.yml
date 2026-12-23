@@ -1,4 +1,4 @@
-name: openwrt2.yml
+name: openwrt-nss
 
 on:
   workflow_dispatch:
