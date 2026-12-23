@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
 
 env:
-  REPO_URL: https://github.com/kavinleo/openwrt
-  REPO_BRANCH: op26
+  REPO_URL: https://github.com/openwrt/openwrt
+  REPO_BRANCH: main
   CONFIG_FILE: iconfigs/openwrt.config
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
