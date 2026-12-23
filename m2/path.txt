@@ -1,0 +1,40 @@
+.
+├── package
+│   ├── boot
+│   │   └── uboot-tools
+│   │       └── uboot-envtools
+│   │           └── files
+│   │               └── qualcommax_ipq60xx
+│   └── firmware
+│       └── ipq-wifi
+│           └── Makefile
+├── path.txt
+└── target
+    └── linux
+        └── qualcommax
+            ├── dts
+            │   ├── ipq6000-cmiot.dtsi
+            │   └── ipq6000-m2.dts
+            ├── files
+            │   └── arch
+            │       └── arm64
+            │           └── boot
+            │               └── dts
+            │                   └── qcom
+            │                       └── ipq6018-common.dtsi
+            ├── image
+            │   └── ipq60xx.mk
+            └── ipq60xx
+                └── base-files
+                    ├── etc
+                    │   ├── board.d
+                    │   │   ├── 01_leds
+                    │   │   └── 02_network
+                    │   └── hotplug.d
+                    │       └── firmware
+                    │           └── 11-ath11k-caldata
+                    └── lib
+                        └── upgrade
+                            └── platform.sh
+
+27 directories, 11 files
