@@ -55,6 +55,7 @@ jobs:
       run: |
         df -hT $GITHUB_WORKSPACE
         git clone --depth 1 -b $REPO_BRANCH $REPO_URL openwrt
+        [ -d ./m2 ] && cp -r ./m2/. ./openwrt
         cd openwrt
         echo "OPENWRT_PATH=$PWD" >> $GITHUB_ENV
         VERSION_INFO=$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")
@@ -81,7 +82,6 @@ jobs:
 
     - name: Load Custom Configuration(加载自定义配置)
       run: |
-        [ -d ./m2 ] && cp -r ./m2/. $OPENWRT_PATH/
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE $OPENWRT_PATH/.config
 
     - name: Download DL Package(下载DL软件包)
