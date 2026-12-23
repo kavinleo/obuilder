@@ -38,7 +38,7 @@ jobs:
         echo "OPENWRT_PATH=$PWD" >> $GITHUB_ENV
         VERSION_INFO=$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")
         echo "VERSION_INFO=$VERSION_INFO" >> $GITHUB_ENV
-        ls -alh OPENWRT_PATH
+        ls -alh $OPENWRT_PATH
     - name: Custom Configuration
       run: |
         cp $CONFIG_FILE $OPENWRT_PATH/.config
@@ -49,7 +49,7 @@ jobs:
         echo "DEVICE_TARGET=$DEVICE_TARGET" >> $GITHUB_ENV
         DEVICE_SUBTARGET=$(cat .config | grep CONFIG_TARGET_SUBTARGET | awk -F '"' '{print $2}')
         echo "DEVICE_SUBTARGET=$DEVICE_SUBTARGET" >> $GITHUB_ENV
-        ls -alh OPENWRT_PATH
+        ls -alh $OPENWRT_PATH
 
 
     - name: Install Feeds(安装feeds)
@@ -70,7 +70,7 @@ jobs:
       id: compile
       run: |
         cd $OPENWRT_PATH
-        ls -alh OPENWRT_PATH
+        ls -alh $OPENWRT_PATH
         cat $OPENWRT_PATH/.config
         echo -e "$(nproc) thread compile"
         make -j$(nproc) || make -j1 V=s
