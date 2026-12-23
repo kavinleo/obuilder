@@ -55,7 +55,8 @@ jobs:
       run: |
         df -hT $GITHUB_WORKSPACE
         git clone --depth 1 -b $REPO_BRANCH $REPO_URL openwrt
-        [ -d ./m2-nss ] && cp -r ./m2-nss/. ./openwrt
+        [ -d ./m2 ] && cp -r ./m2/. ./openwrt
+        cp ./m2/ipq6000-cmiot-nss.dtsi ./openwrt/target/linux/qualcommax/dts/ipq6000-cmiot.dtsi
         cd openwrt
         echo "OPENWRT_PATH=$PWD" >> $GITHUB_ENV
         VERSION_INFO=$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")
