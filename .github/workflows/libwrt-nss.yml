@@ -9,7 +9,7 @@ env:
   CONFIG_FILE: iconfigs/libwrt-nss.config
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
-  FIRMWARE_TAG: openwrt-nss
+  FIRMWARE_TAG: libwrt-nss
   TZ: Australia/Perth
 jobs:
   Build:
