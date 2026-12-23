@@ -78,6 +78,8 @@ jobs:
     - name: Install Feeds(安装feeds)
       run: |
         cd $OPENWRT_PATH
+        cp feeds.conf.default feeds.conf
+        echo "src-git nss https://github.com/JuliusBairaktaris/nss-packages.git;ppe-nss" >> feeds.conf
         ./scripts/feeds update -a
         ./scripts/feeds install -a
 
