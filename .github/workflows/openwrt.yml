@@ -6,7 +6,7 @@ on:
 env:
   REPO_URL: https://github.com/kavinleo/openwrt
   REPO_BRANCH: op26
-  CONFIG_FILE: iconfigs/ipq60xx-6.18-wifi.config
+  CONFIG_FILE: iconfigs/openwrt.config
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
   FIRMWARE_TAG: openwrt
