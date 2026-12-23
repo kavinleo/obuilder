@@ -1,4 +1,4 @@
-name: openwrt-nss
+name: test
 
 on:
   workflow_dispatch:
