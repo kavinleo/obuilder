@@ -65,6 +65,7 @@ jobs:
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
         cat $OPENWRT_PATH/.config
+        make defconfig
         echo -e "$(nproc) thread compile"
         make -j$(nproc) || make -j1 V=s
         echo "status=success" >> $GITHUB_OUTPUT
