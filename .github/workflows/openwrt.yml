@@ -65,7 +65,7 @@ jobs:
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
         make defconfig V=s
-        grep '^CONFIG_TARGET_DEVICE.*y$' ./.config
+        grep zn_m2 ./.config
         echo -e "$(nproc) thread compile"
         make download -j$(nproc)
         make -j$(nproc) || make -j1 V=s
