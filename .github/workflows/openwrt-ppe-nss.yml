@@ -67,9 +67,10 @@ jobs:
       run: |
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
-        make defconfig
+        make defconfig V=s
         cat $OPENWRT_PATH/bin/targets/*/*/config.buildinfo
         echo -e "$(nproc) thread compile"
+        make download -j6
         make -j$(nproc) || make -j1 V=s
         echo "status=success" >> $GITHUB_OUTPUT
         echo "DATE=$(date +"%Y-%m-%d %H:%M:%S")" >> $GITHUB_ENV
