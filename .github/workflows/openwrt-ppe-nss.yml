@@ -67,7 +67,8 @@ jobs:
       run: |
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
-        make defconfig V=s
+        make defconfig
+        echo "error 1 if TARGET_DEVICE not set in .config"
         grep '^CONFIG_TARGET_DEVICE.*y$' $OPENWRT_PATH/.config
         echo -e "$(nproc) thread compile"
         make download -j$(nproc)
