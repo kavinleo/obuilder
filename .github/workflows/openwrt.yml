@@ -64,6 +64,7 @@ jobs:
       run: |
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
+        make menuconfig
         make defconfig
         echo "error 1 if TARGET_DEVICE not set in .config" 
         grep '^CONFIG_TARGET_DEVICE.*y$' $OPENWRT_PATH/.config
