@@ -29,12 +29,11 @@ jobs:
         
     - name: Checkout
       uses: actions/checkout@v7
-      
+
     - name: git clone
       run: |
         df -hT $GITHUB_WORKSPACE
         git clone --depth 1 -b $REPO_BRANCH $REPO_URL openwrt
-        [ -d ./m2 ] && cp -r ./m2/. ./openwrt
         cd openwrt
         echo "OPENWRT_PATH=$PWD" >> $GITHUB_ENV
         VERSION_INFO=$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")
@@ -50,6 +49,7 @@ jobs:
     - name: Custom Configuration
       run: |
         cp $CONFIG_FILE $OPENWRT_PATH/.config
+        [ -d ./m2 ] && cp -r ./m2/. ./openwrt
         cd $OPENWRT_PATH
         SOURCE_REPO="$(echo $REPO_URL | awk -F '/' '{print $(NF)}')"
         echo "SOURCE_REPO=$SOURCE_REPO" >> $GITHUB_ENV
@@ -64,14 +64,15 @@ jobs:
       run: |
         cd $OPENWRT_PATH
         ls -alh $OPENWRT_PATH
-        cat $OPENWRT_PATH/.config
-        make defconfig
+        make defconfig V=s
+        grep '^CONFIG_TARGET_DEVICE.*y$' ./.config
         echo -e "$(nproc) thread compile"
+        make download -j$(nproc)
         make -j$(nproc) || make -j1 V=s
         echo "status=success" >> $GITHUB_OUTPUT
         echo "DATE=$(date +"%Y-%m-%d %H:%M:%S")" >> $GITHUB_ENV
         echo "FILE_DATE=$(date +"%Y.%m.%d")" >> $GITHUB_ENV
-
+    
     - name: Check Space Usage(检查空间使用情况)
       if: (!cancelled())
       run: df -hT
